@@ -1,0 +1,6 @@
+#!/bin/zsh
+set -euo pipefail
+r=$(git symbolic-ref refs/remotes/origin/HEAD 2>/dev/null || {
+    git ls-remote --symref origin HEAD 2>/dev/null | awk '$1=="ref:"{print$2}'
+})
+[[ -n $r ]] && echo "${r##*/}" || { echo "无法获取默认分支" >&2; exit 1; }

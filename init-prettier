@@ -1,0 +1,11 @@
+#!/bin/zsh
+
+bun add -D prettier
+
+cat <<'EOF' > prettier.config.js
+/** @type {import('prettier').Config} */
+export default {
+  singleQuote: true,
+  semi: false,
+}
+EOF

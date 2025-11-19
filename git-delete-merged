@@ -1,0 +1,7 @@
+#!/bin/zsh
+
+branches=$(git branch --merged | rg -v '\*' | rg -v $(git-default) | rg -v 'origin\/HEAD')
+if [ -n "$branches" ]; then
+  echo -e "即将删除已合并的分支: \n$branches"
+  echo $branches | xargs git branch -d
+fi
