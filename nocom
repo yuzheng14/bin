@@ -1,0 +1,4 @@
+#!/bin/zsh
+# 调用系统 api 通知指令运行完毕，可以以 `long_running_command ; nocom` 的方式运行
+
+osascript -e "display notification \"运行完毕，退出码${?}\" with title \"终端\""
