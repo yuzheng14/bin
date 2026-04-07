@@ -1,31 +1,7 @@
 #!/bin/zsh
 # 调用系统 api 通知指令运行完毕，可以以 `long_running_command ; nocom` 的方式运行
 
-cursor_hook=0
-cursor_workspace=""
-
-# 如果 stdin 不是终端（例如通过管道或重定向传入），读取并判断是否为 Cursor 的 hook 数据
-if [ ! -t 0 ]; then
-  stdin_content="$(cat)"
-
-  # 粗略判断是否为 Cursor 的 hook 数据（包含 hook_event_name 字段）
-  if echo "$stdin_content" | grep -q '"hook_event_name":"afterAgentResponse"'; then
-    cursor_hook=1
-    # 尝试从 JSON 里提取第一个 workspace_roots 元素，形如 ..."workspace_roots":["/path1","/path2"]...
-    cursor_workspace="$(printf '%s\n' "$stdin_content" | sed -n 's/.*"workspace_roots":\["\([^"]*\)".*/\1/p')"
-  fi
-fi
-
 # 用 afplay 单独播放提示音并放大音量，避免系统通知音量偏小
 ( afplay -v 10 /System/Library/Sounds/Glass.aiff & )
 
-if [ "$cursor_hook" -eq 1 ]; then
-  # 来自 Cursor hook 的通知，更具体一点：显示工作区路径
-  if [ -n "$cursor_workspace" ]; then
-    osascript -e "display notification \"工作区: ${cursor_workspace}\" with title \"Cursor 任务执行完毕\""
-  else
-    osascript -e "display notification \"Cursor 响应已完成\" with title \"Cursor 任务执行完毕\""
-  fi
-else
-  osascript -e "display notification \"运行完毕，退出码${?}\" with title \"终端\""
-fi
+osascript -e "display notification \"运行完毕，退出码${?}\" with title \"终端\""

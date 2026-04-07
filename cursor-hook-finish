@@ -1,0 +1,22 @@
+#!/bin/zsh
+# 供 Cursor hook 调用：读取 stdin 中的 afterAgentResponse JSON，通知任务完成并显示工作区
+
+cursor_workspace=""
+
+if [ ! -t 0 ]; then
+  stdin_content="$(cat)"
+
+  if echo "$stdin_content" | grep -q '"hook_event_name":"afterAgentResponse"'; then
+    # 从 JSON 里提取第一个 workspace_roots 元素
+    cursor_workspace="$(printf '%s\n' "$stdin_content" | sed -n 's/.*"workspace_roots":\["\([^"]*\)".*/\1/p')"
+  fi
+fi
+
+# 用 afplay 单独播放提示音并放大音量
+( afplay -v 10 /System/Library/Sounds/Glass.aiff & )
+
+if [ -n "$cursor_workspace" ]; then
+  osascript -e "display notification \"工作区: ${cursor_workspace}\" with title \"cursor 任务执行完毕\""
+else
+  osascript -e "display notification \"Cursor 响应已完成\" with title \"cursor 任务执行完毕\""
+fi
