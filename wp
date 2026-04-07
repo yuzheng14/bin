@@ -1,0 +1,20 @@
+#!/bin/zsh
+# 使用代理执行命令：wp <command> [args...]
+
+if [ "$#" -eq 0 ]; then
+  echo "用法: wp <command> [args...]"
+  echo "示例: wp curl https://example.com"
+  exit 1
+fi
+
+# 可通过 WP_PROXY 覆盖默认代理地址
+proxy="${WP_PROXY:-http://127.0.0.1:7890}"
+
+env \
+  http_proxy="$proxy" \
+  https_proxy="$proxy" \
+  HTTP_PROXY="$proxy" \
+  HTTPS_PROXY="$proxy" \
+  all_proxy="$proxy" \
+  ALL_PROXY="$proxy" \
+  "$@"
