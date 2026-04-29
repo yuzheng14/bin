@@ -4,4 +4,4 @@
 # 用 afplay 单独播放提示音并放大音量，避免系统通知音量偏小
 ( afplay -v 10 /System/Library/Sounds/Glass.aiff & )
 
-osascript -e "display notification \"运行完毕，退出码${?}\" with title \"终端\""
+osascript -e "display notification \"运行完毕，退出码${?} ${*}\" with title \"终端\""
