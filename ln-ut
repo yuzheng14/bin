@@ -1,0 +1,18 @@
+#!/bin/bash
+set -e
+
+TARGET="$HOME/code/repository/utoo/packages/pack/src/pack.darwin-arm64.node"
+LINK="${1:-.}/node_modules/@utoo/pack-darwin-arm64/pack.darwin-arm64.node"
+
+if [[ ! -f "$TARGET" ]]; then
+  echo "error: target not found: $TARGET" >&2
+  exit 1
+fi
+
+if [[ ! -d "$(dirname "$LINK")" ]]; then
+  echo "error: directory not found: $(dirname "$LINK")" >&2
+  exit 1
+fi
+
+ln -sf "$TARGET" "$LINK"
+echo "linked: $LINK -> $TARGET"
